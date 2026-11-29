@@ -17,6 +17,7 @@ from templates.listaragendaclienteui import ListarAgendaClienteUI
 from templates.registraratendimentoui import RegistrarAtendimentoUI
 from templates.totalizaratendimentosprofissionaisui import TotalizarAtendimentosProfissionaisUI
 from templates.totalizarmeusatendimentosui import TotalizarMeusAtendimentosUI
+from templates.agendasemanaadminui import AgendaSemanaAdminUI
 from service import Service
 import streamlit as st
 from dao_sql.database import Database
@@ -98,6 +99,7 @@ class IndexUI:
                 "Profissionais",
                 "Horários não confirmados de hoje",
                 "Agenda de cliente",
+                "Agenda da semana",
                 "Totalizar atendimentos dos profissionais",
                 "Alterar Senha"
             ]
@@ -120,6 +122,9 @@ class IndexUI:
 
         if op == "Agenda de cliente":
             ListarAgendaClienteUI.main()
+
+        if op == "Agenda da semana":
+            AgendaSemanaAdminUI.main()
 
         if op == "Totalizar atendimentos dos profissionais":
             TotalizarAtendimentosProfissionaisUI.main()

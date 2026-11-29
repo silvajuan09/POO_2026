@@ -122,6 +122,24 @@ class Service:
         return r
 
     @staticmethod
+    def horario_listar_agenda_semana():
+        hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        fim_periodo = hoje + timedelta(days=6)
+        horarios = []
+
+        for h in Service.horario_listar():
+            data = h.get_data().date()
+
+            if hoje <= data <= fim_periodo \
+            and h.get_id_cliente() not in [None, 0]:
+
+                horarios.append(h)
+
+        horarios.sort(key=lambda h: h.get_data())
+
+        return horarios
+
+    @staticmethod
     def horario_listar_id(id):
         return HorarioDAO().listar_id(id)
 
