@@ -277,6 +277,36 @@ class Service:
         return r
 
     @staticmethod
+    def horario_cancelar_cliente(id_horario, id_cliente):
+        horario = Service.horario_listar_id(id_horario)
+
+        if horario is None:
+            raise ValueError("Horário não encontrado.")
+
+        if horario.get_id_cliente() != id_cliente:
+            raise ValueError("Você não pode cancelar esse agendamento.")
+
+        agora = datetime.now(
+            ZoneInfo("America/Sao_Paulo")
+        ).replace(tzinfo=None)
+
+        if horario.get_data() <= agora:
+            raise ValueError("Não é possível cancelar um horário que já passou.")
+
+        if horario.get_confirmado():
+            raise ValueError("Não é possível cancelar um agendamento já confirmado.")
+
+        Service.horario_atualizar(
+            horario.get_id(),
+            horario.get_data(),
+            False,
+            None,
+            None,
+            horario.get_id_profissional()
+        )
+
+
+    @staticmethod
     def horario_listar_agendados(id_profissional):
         r = []
 
