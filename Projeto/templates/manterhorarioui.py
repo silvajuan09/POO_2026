@@ -42,6 +42,9 @@ class ManterHorarioUI:
         profissional = st.selectbox("Informe o profissional", profissionais, index = None)
         if st.button("Inserir"):
             try:
+                if not data.strip():
+                    raise ValueError("Informe a data e o horário do serviço.")
+
                 id_cliente = None
                 id_servico = None
                 id_profissional = None
