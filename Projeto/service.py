@@ -104,10 +104,40 @@ class Service:
 
     @staticmethod
     def horario_inserir(data, confirmado, id_cliente, id_servico, id_profissional):
+        if data is None:
+            raise ValueError("Informe a data e o horário.")
+
+        if id_cliente in [None, 0]:
+            raise ValueError("Selecione um cliente.")
+
+        if id_servico in [None, 0]:
+            raise ValueError("Selecione um serviço.")
+
+        if id_profissional in [None, 0]:
+            raise ValueError("Selecione um profissional.")
+
         c = Horario(0, data)
         c.set_confirmado(confirmado)
         c.set_id_cliente(id_cliente)
         c.set_id_servico(id_servico)
+        c.set_id_profissional(id_profissional)
+
+        Service._validar_horario_unico(c.get_data(), c.get_id_profissional())
+
+        HorarioDAO().inserir(c)
+
+    @staticmethod
+    def _horario_inserir_vaga(data, id_profissional):
+        if data is None:
+            raise ValueError("Informe a data e o horário.")
+
+        if id_profissional in [None, 0]:
+            raise ValueError("Selecione um profissional.")
+
+        c = Horario(0, data)
+        c.set_confirmado(False)
+        c.set_id_cliente(None)
+        c.set_id_servico(None)
         c.set_id_profissional(id_profissional)
 
         Service._validar_horario_unico(c.get_data(), c.get_id_profissional())
@@ -177,6 +207,9 @@ class Service:
     @staticmethod
     def horario_abrir_agenda(inicio, fim, intervalo, id_profissional):
 
+        if id_profissional in [None, 0]:
+            raise ValueError("Selecione um profissional.")
+
         agora = datetime.now(
             ZoneInfo("America/Sao_Paulo")
         ).replace(tzinfo=None)
@@ -209,9 +242,7 @@ class Service:
             atual += timedelta(minutes=intervalo)
 
         for data in novos_horarios:
-            Service.horario_inserir(
-                data, False, None, None, id_profissional
-            )
+            Service._horario_inserir_vaga(data, id_profissional)
 
         return len(novos_horarios)
 
